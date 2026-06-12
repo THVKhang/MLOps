@@ -28,21 +28,21 @@
     "primary_metric": "f1_weighted",
     "best_model": "naive_bayes",
     "best_primary_metric": 0.832099,
-    "table_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\tfidf_model_comparison.csv",
+    "table_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\tfidf_model_comparison.csv",
     "artifact_paths": [
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_logistic_regression.png",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\cm_logistic_regression.png",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_svm.png",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\cm_svm.png",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_naive_bayes.png",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\cm_naive_bayes.png"
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_logistic_regression.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\cm_logistic_regression.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_svm.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\cm_svm.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_naive_bayes.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\cm_naive_bayes.png"
     ],
     "eda_error_paths": [
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\eda\\error_analysis_logistic_regression.json",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\eda\\error_analysis_svm.json",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\eda\\error_analysis_naive_bayes.json"
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_logistic_regression.json",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_svm.json",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_naive_bayes.json"
     ],
-    "log_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\logs\\tfidf_runner_last.json"
+    "log_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\logs\\tfidf_runner_last.json"
   },
   "embedding_run": null,
   "critic": {
@@ -54,23 +54,23 @@
     "best_metric": 0.8954,
     "findings": [],
     "checked_files": [
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\tfidf_model_comparison.csv",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\bert_benchmark_results.csv",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\feature_family_comparison.csv",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_logistic_regression.png",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_svm.png",
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_naive_bayes.png"
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\tfidf_model_comparison.csv",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\bert_benchmark_results.csv",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\feature_family_comparison.csv",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_logistic_regression.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_svm.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_naive_bayes.png"
     ],
-    "report_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\logs\\critic_report.json"
+    "report_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\logs\\critic_report.json"
   },
   "reporter": {
-    "summary_markdown": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\reports\\agency_summary.md",
-    "summary_json": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\reports\\agency_summary.json",
+    "summary_markdown": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\agency_summary.md",
+    "summary_json": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\agency_summary.json",
     "recommendation": "Use current best model for final report."
   },
   "eda_report": {
-    "noise_report_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\eda\\noisy_outlier_report.json",
-    "noise_summary_csv": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\eda\\noise_summary.csv",
+    "noise_report_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\noisy_outlier_report.json",
+    "noise_summary_csv": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\noise_summary.csv",
     "noise_summary": {
       "total_texts": 7600,
       "short_texts": 0,
@@ -82,11 +82,11 @@
       "noise_pct": 0.0
     },
     "error_report_paths": [
-      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\eda\\error_analysis_report.json"
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_report.json"
     ]
   },
-  "comparison_figure": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\comparison_tfidf_vs_embedding.png",
-  "comparison_table": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\feature_family_comparison.csv",
-  "comparison_table_full": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\feature_family_comparison_full.csv",
+  "comparison_figure": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\comparison_tfidf_vs_embedding.png",
+  "comparison_table": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\feature_family_comparison.csv",
+  "comparison_table_full": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\feature_family_comparison_full.csv",
   "archived_legacy_paths": []
 }

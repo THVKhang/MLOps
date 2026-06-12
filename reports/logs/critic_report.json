@@ -7,11 +7,11 @@
   "best_metric": 0.8954,
   "findings": [],
   "checked_files": [
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\tfidf_model_comparison.csv",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\bert_benchmark_results.csv",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\feature_family_comparison.csv",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_logistic_regression.png",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_svm.png",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_naive_bayes.png"
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\tfidf_model_comparison.csv",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\bert_benchmark_results.csv",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\feature_family_comparison.csv",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_logistic_regression.png",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_svm.png",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_naive_bayes.png"
   ]
 }

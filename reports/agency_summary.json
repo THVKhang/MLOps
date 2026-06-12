@@ -1,0 +1,84 @@
+{
+  "plan": {
+    "objective": "fast",
+    "mode": "demo",
+    "feature_family": "tfidf",
+    "model_family": "classical",
+    "recommended_feature_config": "tfidf_uni_1k",
+    "recommended_model": "naive_bayes",
+    "benchmark_scales": "5k_2k",
+    "primary_metric": "f1_weighted",
+    "notes": "Smallest working configuration to validate the pipeline quickly. Expected F1 ~0.85+ on demo slice.",
+    "planner_version": "v2"
+  },
+  "tfidf_run": {
+    "runner": "tfidf",
+    "mode": "demo",
+    "scale_tag": "5k_2k",
+    "selected_config": "tfidf_uni_1k",
+    "candidate_configs": [
+      "tfidf_uni_1k"
+    ],
+    "models": [
+      "logistic_regression",
+      "svm",
+      "naive_bayes"
+    ],
+    "primary_metric": "f1_weighted",
+    "best_model": "naive_bayes",
+    "best_primary_metric": 0.832099,
+    "table_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\tfidf_model_comparison.csv",
+    "artifact_paths": [
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_logistic_regression.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\cm_logistic_regression.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_svm.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\cm_svm.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_naive_bayes.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\cm_naive_bayes.png"
+    ],
+    "eda_error_paths": [
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_logistic_regression.json",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_svm.json",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_naive_bayes.json"
+    ],
+    "log_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\logs\\tfidf_runner_last.json"
+  },
+  "embedding_run": null,
+  "critic": {
+    "status": "pass",
+    "primary_metric": "f1_weighted",
+    "threshold": 0.8,
+    "best_family": "embedding",
+    "best_model": "svm",
+    "best_metric": 0.8954,
+    "findings": [],
+    "checked_files": [
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\tfidf_model_comparison.csv",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\bert_benchmark_results.csv",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\feature_family_comparison.csv",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_logistic_regression.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_svm.png",
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_naive_bayes.png"
+    ],
+    "report_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\logs\\critic_report.json"
+  },
+  "eda_report": {
+    "noise_report_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\noisy_outlier_report.json",
+    "noise_summary_csv": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\noise_summary.csv",
+    "noise_summary": {
+      "total_texts": 7600,
+      "short_texts": 0,
+      "long_texts": 0,
+      "duplicates_total": 0,
+      "url_heavy": 1,
+      "high_digit_ratio": 0,
+      "empty": 0,
+      "noise_pct": 0.0
+    },
+    "error_report_paths": [
+      "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_report.json"
+    ]
+  },
+  "recommendation": "Use current best model for final report.",
+  "summary_markdown": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\agency_summary.md"
+}

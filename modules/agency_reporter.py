@@ -31,7 +31,9 @@ def run_reporter(
     critic_report : dict — output of run_critic()
     eda_report : dict | None — output of run_eda_advanced() (optional)
     """
-    reports_dir = project_root / "results" / "reports"
+    from modules.config import Config
+    cfg = Config()
+    reports_dir = cfg.result_dir
     reports_dir.mkdir(parents=True, exist_ok=True)
 
     verdict = critic_report.get("status", "unknown")

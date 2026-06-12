@@ -59,4 +59,4 @@ def plot_confusion_matrix(y_true, y_pred, class_names: List[str], save_path: str
     # Lưu ảnh và đóng plot
     plt.savefig(save_path)
     plt.close()
-    print(f"Đã lưu Confusion Matrix tại: {save_path}")
+    print(f"Saved Confusion Matrix to: {save_path}")

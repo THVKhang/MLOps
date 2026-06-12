@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from modules.config import Config
+
 
 @dataclass
 class CriticFinding:
@@ -44,8 +46,9 @@ def run_critic(
     threshold: float = 0.85,
     required_scales: tuple[str, ...] = ("5k_2k", "20k_2k"),
 ) -> dict[str, object]:
-    tables_dir = project_root / "results" / "tables"
-    results_dir = project_root / "results"
+    cfg = Config()
+    tables_dir = cfg.table_dir
+    results_dir = cfg.result_dir
 
     tfidf_path = tables_dir / "tfidf_model_comparison.csv"
     embedding_path = tables_dir / "bert_benchmark_results.csv"
@@ -162,7 +165,7 @@ def run_critic(
         checked_files=checked_files,
     )
 
-    logs_dir = project_root / "results" / "logs"
+    logs_dir = cfg.log_dir
     logs_dir.mkdir(parents=True, exist_ok=True)
     out_path = logs_dir / "critic_report.json"
     out_path.write_text(json.dumps(report.to_dict(), indent=2), encoding="utf-8")

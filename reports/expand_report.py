@@ -1,4 +1,13 @@
 import os
+import sys
+import pandas as pd
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from modules.config import Config
 
 preamble = r'''%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %                               PREAMBLE                             %
@@ -348,9 +357,7 @@ The system features a fully automated workflow orchestrated by a central entry p
 \toprule
 Model & Accuracy & Precision (w) & Recall (w) & F1 (w) \\
 \midrule
-SVM & 0.9046 & 0.9044 & 0.9046 & 0.9044 \\
-Logistic Regression & 0.9038 & 0.9036 & 0.9038 & 0.9036 \\
-Naive Bayes & 0.8871 & 0.8866 & 0.8871 & 0.8867 \\
+%TFIDF_TABLE_PLACEHOLDER%
 \bottomrule
 \end{tabular}
 \caption{TF-IDF model comparison.}
@@ -395,8 +402,7 @@ The confusion matrices in Figure 3 visually confirm the robustness of the tradit
 \toprule
 Scale & Best Model & Accuracy & Precision (w) & Recall (w) & F1 (w) \\
 \midrule
-5k\_2k & Logistic Regression & 0.8740 & 0.8734 & 0.8740 & 0.8736 \\
-20k\_2k & SVM & 0.8955 & 0.8958 & 0.8955 & 0.8954 \\
+%BERT_TABLE_PLACEHOLDER%
 \bottomrule
 \end{tabular}
 \caption{Best embedding model per scale.}
@@ -461,7 +467,57 @@ Vo Le Hai Dang & 2352257 & - & Data loading and EDA analysis & 100 \\
 \end{document}
 '''
 
-with open('reports/report.tex', 'w', encoding='utf-8') as f:
-    f.write(preamble + body)
+cfg = Config()
+
+# Read TF-IDF results
+tfidf_path = cfg.table_dir / "tfidf_model_comparison.csv"
+if tfidf_path.exists():
+    df_tfidf = pd.read_csv(tfidf_path)
+    name_map = {
+        'svm': 'SVM',
+        'logistic_regression': 'Logistic Regression',
+        'naive_bayes': 'Naive Bayes'
+    }
+    df_tfidf['Model'] = df_tfidf['model'].map(name_map).fillna(df_tfidf['model'])
+    tfidf_rows = []
+    for _, row in df_tfidf.iterrows():
+        tfidf_rows.append(f"{row['Model']} & {row['accuracy']:.4f} & {row['precision_weighted']:.4f} & {row['recall_weighted']:.4f} & {row['f1_weighted']:.4f} \\\\")
+    tfidf_table_body = "\n".join(tfidf_rows)
+else:
+    # Fallback to hardcoded
+    tfidf_table_body = (
+        "SVM & 0.9046 & 0.9044 & 0.9046 & 0.9044 \\\\\n"
+        "Logistic Regression & 0.9038 & 0.9036 & 0.9038 & 0.9036 \\\\\n"
+        "Naive Bayes & 0.8871 & 0.8866 & 0.8871 & 0.8867 \\\\"
+    )
+
+# Read BERT summary results
+bert_path = cfg.table_dir / "bert_benchmark_summary.csv"
+if bert_path.exists():
+    df_bert = pd.read_csv(bert_path)
+    name_map = {
+        'svm': 'SVM',
+        'logistic_regression': 'Logistic Regression',
+        'naive_bayes': 'Naive Bayes'
+    }
+    df_bert['Best Model Clean'] = df_bert['Best Model'].map(name_map).fillna(df_bert['Best Model'])
+    bert_rows = []
+    for _, row in df_bert.iterrows():
+        scale_escaped = str(row['Dataset']).replace('_', r'\_')
+        bert_rows.append(f"{scale_escaped} & {row['Best Model Clean']} & {row['Best Accuracy']:.4f} & {row['Best Precision']:.4f} & {row['Best Recall']:.4f} & {row['Best F1']:.4f} \\\\")
+    bert_table_body = "\n".join(bert_rows)
+else:
+    # Fallback to hardcoded
+    bert_table_body = (
+        "5k\\_2k & Logistic Regression & 0.8740 & 0.8734 & 0.8740 & 0.8736 \\\\\n"
+        "20k\\_2k & SVM & 0.8955 & 0.8958 & 0.8955 & 0.8954 \\\\"
+    )
+
+final_body = body.replace("%TFIDF_TABLE_PLACEHOLDER%", tfidf_table_body)
+final_body = final_body.replace("%BERT_TABLE_PLACEHOLDER%", bert_table_body)
+
+report_tex_path = cfg.result_dir / "report.tex"
+with open(report_tex_path, 'w', encoding='utf-8') as f:
+    f.write(preamble + final_body)
 
 print('Done')

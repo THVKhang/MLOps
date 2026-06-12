@@ -12,6 +12,7 @@
   "best_model": "svm",
   "best_scale": "20k_2k",
   "best_primary_metric": 0.8954,
-  "table_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\bert_benchmark_results.csv",
-  "summary_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\bert_benchmark_summary.csv"
+  "table_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\bert_benchmark_results.csv",
+  "summary_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\bert_benchmark_summary.csv",
+  "log_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\logs\\embedding_runner_last.json"
 }

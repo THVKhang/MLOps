@@ -1,0 +1,25 @@
+services:
+  web-classifier:
+    build: .
+    container_name: ag_news_classifier
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist model artifacts, reports, and logs on the host machine
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./features:/app/features
+      - ./logs:/app/logs
+    env_file:
+      - .env
+    environment:
+      - APP_ENV=production
+      - APP_HOST=0.0.0.0
+      - LOG_FORMAT=json
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    restart: always

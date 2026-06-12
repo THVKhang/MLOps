@@ -1,0 +1,26 @@
+\babel@toc {english}{}\relax 
+\contentsline {section}{\numberline {1}Course Context}{2}{section.1}%
+\contentsline {section}{\numberline {2}Project Objectives}{2}{section.2}%
+\contentsline {section}{\numberline {3}Introduction and Motivation}{2}{section.3}%
+\contentsline {section}{\numberline {4}Theoretical Background}{3}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Feature Extraction Techniques}{3}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Term Frequency-Inverse Document Frequency (TF-IDF)}{3}{subsubsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {4.1.2}Modern Contextual Embeddings (SBERT)}{3}{subsubsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.2}Supervised Learning Algorithms}{4}{subsection.4.2}%
+\contentsline {subsubsection}{\numberline {4.2.1}Support Vector Machines (SVM)}{4}{subsubsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {4.2.2}Logistic Regression}{4}{subsubsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {4.2.3}Naive Bayes}{4}{subsubsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.3}Evaluation Metrics}{4}{subsection.4.3}%
+\contentsline {section}{\numberline {5}Dataset and Problem Setting}{5}{section.5}%
+\contentsline {section}{\numberline {6}Exploratory Data Analysis (EDA)}{5}{section.6}%
+\contentsline {section}{\numberline {7}Implemented Methodology}{8}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Traditional Pipeline}{8}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Modern Embedding Extension}{8}{subsection.7.2}%
+\contentsline {section}{\numberline {8}Source Code and Reproducibility}{9}{section.8}%
+\contentsline {section}{\numberline {9}Results}{10}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Best TF-IDF Results (Full Data)}{10}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}SBERT Benchmark Results}{11}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Feature-Family Comparison}{11}{subsection.9.3}%
+\contentsline {section}{\numberline {10}Error Analysis}{12}{section.10}%
+\contentsline {section}{\numberline {11}Conclusion and Future Work}{12}{section.11}%
+\contentsline {section}{\numberline {12}Team Contributions}{13}{section.12}%

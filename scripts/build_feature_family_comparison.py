@@ -6,8 +6,10 @@ from pathlib import Path
 import pandas as pd
 
 
+from modules.config import Config
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-RESULT_TABLES = PROJECT_ROOT / "results" / "tables"
+RESULT_TABLES = Config().table_dir
 
 
 def load_best_rows(include_all_embedding_scales: bool = False) -> pd.DataFrame:

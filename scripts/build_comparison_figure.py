@@ -16,8 +16,11 @@ import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import pandas as pd
 
-RESULT_TABLES = PROJECT_ROOT / "results" / "tables"
-RESULT_FIGURES = PROJECT_ROOT / "results" / "figures"
+from modules.config import Config
+
+cfg = Config()
+RESULT_TABLES = cfg.table_dir
+RESULT_FIGURES = cfg.figure_dir
 
 
 def build_comparison_figure(save_path: Path | None = None) -> str:

@@ -10,3 +10,11 @@ seaborn
 tqdm
 nltk
 pytest
+fastapi
+uvicorn[standard]
+jinja2
+python-dotenv
+pydantic-settings
+psutil
+gunicorn
+joblib

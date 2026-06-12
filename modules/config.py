@@ -31,9 +31,9 @@ class Config:
     feature_method: str = "sbert"  # tfidf | sbert
 
     # TF-IDF params
-    max_features: int = 10000
-    ngram_range: tuple[int, int] = (1, 2)
-    min_df: int = 2
+    max_features: int = 50000
+    ngram_range: tuple[int, int] = (1, 3)
+    min_df: int = 3
     tfidf_train_name: str = "tfidf_train.npy"
     tfidf_test_name: str = "tfidf_test.npy"
 

@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AG News Text Module Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#090d16',
+                        glassBg: 'rgba(17, 25, 40, 0.75)',
+                        glassBorder: 'rgba(255, 255, 255, 0.08)',
+                        accentPrimary: '#6366f1',
+                        accentSecondary: '#8b5cf6',
+                        accentSuccess: '#10b981',
+                        accentWarning: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #090d16;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 10%, rgba(139, 92, 246, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        .glass-panel {
+            background-color: rgba(13, 20, 38, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            box-shadow: 0 4px 15px 0 rgba(99, 102, 241, 0.4);
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen font-inter">
+
+    <!-- Header Section -->
+    <header class="w-full py-6 px-8 border-b border-glassBorder glass-panel sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-r from-accentPrimary to-accentSecondary flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                    <i class="fa-solid fa-brain text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold font-outfit tracking-wide bg-gradient-to-r from-white via-indigo-200 to-indigo-400 bg-clip-text text-transparent">AG News Classifier</h1>
+                    <p class="text-xs text-indigo-300 font-medium">Production MLOps Dashboard & Sandbox</p>
+                </div>
+            </div>
+            
+            <nav class="flex gap-2">
+                <button onclick="switchTab('sandbox')" id="tab-sandbox" class="tab-btn active px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-flask mr-2"></i>Playground
+                </button>
+                <button onclick="switchTab('analytics')" id="tab-analytics" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-chart-line mr-2"></i>Analytics
+                </button>
+                <button onclick="switchTab('mlovs')" id="tab-mlovs" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-300 text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-gears mr-2"></i>MLOps Control
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-8">
+        
+        <!-- ==================== SANDBOX TAB ==================== -->
+        <section id="content-sandbox" class="space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- User input text panel -->
+                <div class="lg:col-span-2 glass-panel rounded-2xl p-6 flex flex-col gap-5">
+                    <div class="flex justify-between items-center">
+                        <h2 class="text-lg font-bold font-outfit text-white">
+                            <i class="fa-regular fa-keyboard text-indigo-400 mr-2"></i>Real-time Text Classifier
+                        </h2>
+                        <span class="text-xs bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full font-medium">Ready</span>
+                    </div>
+                    
+                    <div class="flex flex-col gap-2">
+                        <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider">News Headline / Article Body</label>
+                        <textarea id="sandbox-text" rows="8" placeholder="Paste a news article or headline here (e.g. 'NASA's Hubble telescope captures a stunning new galaxy cluster...')" 
+                            class="w-full bg-slate-900/60 border border-glassBorder rounded-xl p-4 text-sm text-white focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all placeholder-gray-500 resize-none"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Feature Family</label>
+                            <select id="sandbox-features" class="w-full bg-slate-900 border border-glassBorder rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-indigo-500">
+                                <option value="tfidf">Traditional TF-IDF (Ultra Fast & Sparse)</option>
+                                <option value="sbert">Sentence-BERT (Dense Contextual Embedding)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2">Model Architecture</label>
+                            <select id="sandbox-model" class="w-full bg-slate-900 border border-glassBorder rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-indigo-500">
+                                <option value="all">Run All Models (Compare Results)</option>
+                                <option value="svm">Support Vector Machine (SVM)</option>
+                                <option value="logistic_regression">Logistic Regression</option>
+                                <option value="naive_bayes">Naive Bayes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button onclick="runClassification()" class="w-full py-4 rounded-xl bg-gradient-to-r from-accentPrimary to-accentSecondary text-white font-bold hover:shadow-lg hover:shadow-indigo-500/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Classify Topic
+                    </button>
+                </div>
+
+                <!-- Live Results Panel -->
+                <div class="glass-panel rounded-2xl p-6 flex flex-col gap-6">
+                    <h2 class="text-lg font-bold font-outfit text-white">
+                        <i class="fa-solid fa-square-poll-vertical text-indigo-400 mr-2"></i>Prediction Output
+                    </h2>
+                    
+                    <div id="loading-spinner" class="hidden flex-1 flex flex-col justify-center items-center gap-3 py-12">
+                        <div class="h-10 w-10 border-4 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
+                        <p class="text-xs text-gray-400">Performing inferences...</p>
+                    </div>
+
+                    <div id="placeholder-result" class="flex-1 flex flex-col justify-center items-center text-center p-6 border-2 border-dashed border-glassBorder rounded-xl">
+                        <i class="fa-solid fa-radar text-gray-600 text-3xl mb-3"></i>
+                        <p class="text-sm font-semibold text-gray-400">No output generated yet</p>
+                        <p class="text-xs text-gray-500 mt-1 max-w-[200px]">Type some news content and click Classify</p>
+                    </div>
+
+                    <div id="results-container" class="hidden space-y-6 overflow-y-auto max-h-[400px]">
+                        <!-- Dynamic prediction blocks will appear here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ANALYTICS TAB ==================== -->
+        <section id="content-analytics" class="hidden space-y-6">
+            <!-- Summary Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="glass-panel p-5 rounded-2xl flex items-center gap-4">
+                    <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-xl">
+                        <i class="fa-solid fa-server text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Total Training Pool</p>
+                        <p class="text-xl font-bold text-white">120,000</p>
+                    </div>
+                </div>
+                <div class="glass-panel p-5 rounded-2xl flex items-center gap-4">
+                    <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl">
+                        <i class="fa-solid fa-list-check text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Number of Classes</p>
+                        <p class="text-xl font-bold text-white">4 Categories</p>
+                    </div>
+                </div>
+                <div class="glass-panel p-5 rounded-2xl flex items-center gap-4">
+                    <div class="p-3 bg-purple-500/10 text-purple-400 rounded-xl">
+                        <i class="fa-solid fa-microchip text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400 font-semibold uppercase tracking-wider">Best TF-IDF Accuracy</p>
+                        <p class="text-xl font-bold text-white">90.46% (SVM)</p>
+                    </div>
+                </div>
+                <div class="glass-panel p-5 rounded-2xl flex items-center gap-4">
+                    <div class="p-3 bg-amber-500/10 text-amber-400 rounded-xl">
+                        <i class="fa-solid fa-bolt text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-gray-400 font-semibold uppercase tracking-wider">SBERT Best Score</p>
+                        <p class="text-xl font-bold text-white">89.55% (20k SVM)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 1 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="glass-panel p-6 rounded-2xl flex flex-col gap-4">
+                    <h3 class="text-sm font-bold font-outfit text-white uppercase tracking-wider">Class Distribution (AG News)</h3>
+                    <div class="flex-1 flex justify-center items-center min-h-[220px]">
+                        <canvas id="chart-class-dist"></canvas>
+                    </div>
+                </div>
+                
+                <div class="glass-panel p-6 rounded-2xl flex flex-col gap-4 lg:col-span-2">
+                    <h3 class="text-sm font-bold font-outfit text-white uppercase tracking-wider">Model Feature Performance Comparison</h3>
+                    <div class="flex-1 min-h-[220px]">
+                        <canvas id="chart-model-perf"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row 2 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="glass-panel p-6 rounded-2xl flex flex-col gap-4">
+                    <h3 class="text-sm font-bold font-outfit text-white uppercase tracking-wider">Document Text Length (Word Count)</h3>
+                    <div class="flex-1 min-h-[220px]">
+                        <canvas id="chart-length-dist"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl flex flex-col gap-4">
+                    <h3 class="text-sm font-bold font-outfit text-white uppercase tracking-wider">Discriminative Words per Class</h3>
+                    <div class="flex-1 space-y-4 overflow-y-auto max-h-[250px] pr-2" id="keywords-container">
+                        <!-- Dynamic keywords populated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MLOPS TAB ==================== -->
+        <section id="content-mlovs" class="hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Training triggers -->
+                <div class="glass-panel p-6 rounded-2xl flex flex-col gap-6">
+                    <h2 class="text-lg font-bold font-outfit text-white">
+                        <i class="fa-solid fa-laptop-code text-indigo-400 mr-2"></i>Retrain Classifier
+                    </h2>
+                    
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        Trigger a new background training run. The pipeline will optimize TF-IDF feature vocabulary, extract embeddings, train 3 ML classifiers (SVM, Logistic Regression, GaussianNB), run error analysis metrics, and rebuild reports.
+                    </p>
+
+                    <div>
+                        <label class="text-xs text-gray-400 font-semibold uppercase tracking-wider block mb-2"> Retraining Scale</label>
+                        <select id="train-scale" class="w-full bg-slate-900 border border-glassBorder rounded-xl p-3 text-sm text-gray-200 focus:outline-none focus:border-indigo-500">
+                            <option value="demo">Demo Slice (5,000 samples - Super Fast)</option>
+                            <option value="full">Full Dataset (120,000 samples - Production Run)</option>
+                        </select>
+                    </div>
+
+                    <button onclick="triggerTraining()" id="btn-train" class="w-full py-4 rounded-xl bg-gradient-to-r from-accentPrimary to-accentSecondary text-white font-bold hover:shadow-lg hover:shadow-indigo-500/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play"></i> Trigger Training Pipeline
+                    </button>
+                    
+                    <div class="border-t border-glassBorder pt-4 space-y-3">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-gray-400">Retraining status:</span>
+                            <span id="train-status-text" class="font-bold text-gray-200 uppercase">Idle</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-gray-400">Last training:</span>
+                            <span id="train-last-run" class="text-gray-300 font-medium">Never</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output logs -->
+                <div class="lg:col-span-2 glass-panel p-6 rounded-2xl flex flex-col gap-4">
+                    <h2 class="text-lg font-bold font-outfit text-white">
+                        <i class="fa-solid fa-terminal text-indigo-400 mr-2"></i>Execution Logs
+                    </h2>
+                    <div class="flex-1 bg-black/50 border border-glassBorder rounded-xl p-4 font-mono text-xs text-emerald-400 overflow-y-auto max-h-[300px] min-h-[250px] whitespace-pre" id="terminal-logs">No execution log available. Start retraining to see pipeline stdout.</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="w-full py-8 text-center text-xs text-gray-500 border-t border-glassBorder mt-12">
+        <p>AG News Classification Pipeline & MLOps Platform. Created as a production project demo.</p>
+    </footer>
+
+    <!-- Tab Switching logic & API requests -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            
+            if (tabId === 'analytics') {
+                loadAnalytics();
+            }
+        }
+
+        // Real-time inference request
+        async function runClassification() {
+            const text = document.getElementById('sandbox-text').value;
+            const feature = document.getElementById('sandbox-features').value;
+            const model = document.getElementById('sandbox-model').value;
+
+            if (!text.trim()) {
+                alert('Please type or paste some news text first!');
+                return;
+            }
+
+            document.getElementById('placeholder-result').classList.add('hidden');
+            document.getElementById('results-container').classList.add('hidden');
+            document.getElementById('loading-spinner').classList.remove('hidden');
+
+            try {
+                const response = await fetch('/api/predict', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text, feature_family: feature, model_type: model })
+                });
+
+                if (!response.ok) {
+                    const err = await response.json();
+                    throw new Error(err.detail || 'Prediction failed');
+                }
+
+                const data = await response.json();
+                renderResults(data.results);
+            } catch (err) {
+                alert('Prediction Error: ' + err.message);
+                document.getElementById('placeholder-result').classList.remove('hidden');
+            } finally {
+                document.getElementById('loading-spinner').classList.add('hidden');
+            }
+        }
+
+        function renderResults(results) {
+            const container = document.getElementById('results-container');
+            container.innerHTML = '';
+            
+            const colorMap = {
+                'World': 'bg-blue-500',
+                'Sports': 'bg-emerald-500',
+                'Business': 'bg-purple-500',
+                'Sci/Tech': 'bg-amber-500'
+            };
+
+            for (const [modelName, output] of Object.entries(results)) {
+                if (output.error) {
+                    container.innerHTML += `
+                        <div class="p-4 border border-rose-500/20 bg-rose-500/5 rounded-xl">
+                            <h4 class="text-sm font-bold text-rose-400 capitalize">${modelName.replace('_', ' ')}</h4>
+                            <p class="text-xs text-rose-300 mt-1">${output.error}</p>
+                        </div>
+                    `;
+                    continue;
+                }
+
+                const predicted = output.prediction;
+                const probs = output.probabilities;
+                
+                let probsHTML = '';
+                // Order them
+                const orderedLabels = ["World", "Sports", "Business", "Sci/Tech"];
+                orderedLabels.forEach(label => {
+                    const prob = probs[label] || 0;
+                    const pct = (prob * 100).toFixed(1);
+                    const color = colorMap[label];
+                    const isWinner = label === predicted;
+                    
+                    probsHTML += `
+                        <div class="space-y-1">
+                            <div class="flex justify-between text-xs font-semibold ${isWinner ? 'text-white' : 'text-gray-400'}">
+                                <span>${label}</span>
+                                <span>${pct}%</span>
+                            </div>
+                            <div class="w-full bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                                <div class="${color} h-1.5 rounded-full" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="p-4 border border-glassBorder bg-slate-900/40 rounded-xl space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h4 class="text-sm font-bold text-gray-200 capitalize">${modelName.replace('_', ' ')}</h4>
+                            <span class="text-xs font-extrabold text-indigo-400 bg-indigo-500/10 px-2.5 py-1 rounded-md">
+                                <i class="fa-solid fa-tag mr-1"></i>${predicted}
+                            </span>
+                        </div>
+                        <div class="space-y-2">
+                            ${probsHTML}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.classList.remove('hidden');
+        }
+
+        // Retraining Pipeline controls
+        async function triggerTraining() {
+            const scale = document.getElementById('train-scale').value;
+            const btn = document.getElementById('btn-train');
+            
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Triggering...`;
+
+            try {
+                const res = await fetch('/api/train', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ mode: scale })
+                });
+                
+                if (!res.ok) throw new Error('Retraining could not start.');
+                
+                pollTrainingStatus();
+            } catch (err) {
+                alert('Pipeline Error: ' + err.message);
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-play"></i> Trigger Training Pipeline`;
+            }
+        }
+
+        async function pollTrainingStatus() {
+            const btn = document.getElementById('btn-train');
+            const statusText = document.getElementById('train-status-text');
+            const lastRun = document.getElementById('train-last-run');
+            const logs = document.getElementById('terminal-logs');
+
+            const interval = setInterval(async () => {
+                try {
+                    const res = await fetch('/api/train/status');
+                    const data = await res.json();
+                    
+                    statusText.innerText = data.status;
+                    lastRun.innerText = data.last_run || 'Never';
+                    
+                    if (data.log_output) {
+                        logs.innerText = data.log_output;
+                        logs.scrollTop = logs.scrollHeight;
+                    }
+                    
+                    if (data.status === 'running') {
+                        statusText.className = "font-bold text-amber-500 animate-pulse uppercase";
+                        btn.disabled = true;
+                        btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin mr-1"></i> Running...`;
+                    } else {
+                        clearInterval(interval);
+                        btn.disabled = false;
+                        btn.innerHTML = `<i class="fa-solid fa-play"></i> Trigger Training Pipeline`;
+                        
+                        if (data.status === 'completed') {
+                            statusText.className = "font-bold text-emerald-500 uppercase";
+                            alert('Retraining Pipeline completed successfully!');
+                        } else if (data.status === 'failed') {
+                            statusText.className = "font-bold text-rose-500 uppercase";
+                            alert('Retraining pipeline failed: ' + data.error);
+                        }
+                    }
+                } catch (e) {
+                    clearInterval(interval);
+                    btn.disabled = false;
+                }
+            }, 2500);
+        }
+
+        // Charts configuration
+        let charts = {};
+        
+        async function loadAnalytics() {
+            try {
+                const [edaRes, metricsRes] = await Promise.all([
+                    fetch('/api/eda-data'),
+                    fetch('/api/metrics')
+                ]);
+                
+                const edaData = await edaRes.json();
+                const metricsData = await metricsRes.json();
+                
+                buildCharts(edaData, metricsData);
+            } catch (err) {
+                console.error("Failed to load dashboard data: ", err);
+            }
+        }
+
+        function buildCharts(eda, metrics) {
+            // 1. Class Distribution Donut Chart
+            if (charts.classDist) charts.classDist.destroy();
+            const ctx1 = document.getElementById('chart-class-dist').getContext('2d');
+            charts.classDist = new Chart(ctx1, {
+                type: 'doughnut',
+                data: {
+                    labels: eda.class_distribution.labels,
+                    datasets: [{
+                        data: eda.class_distribution.counts,
+                        backgroundColor: ['#3b82f6', '#10b981', '#a855f7', '#f59e0b'],
+                        borderWidth: 1,
+                        borderColor: '#0f172a'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8' } }
+                    }
+                }
+            });
+
+            // 2. Text Length Distribution Line Chart
+            if (charts.lenDist) charts.lenDist.destroy();
+            const ctx2 = document.getElementById('chart-length-dist').getContext('2d');
+            charts.lenDist = new Chart(ctx2, {
+                type: 'line',
+                data: {
+                    labels: eda.text_length.bins,
+                    datasets: [{
+                        label: 'Distribution %',
+                        data: eda.text_length.counts,
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+
+            // 3. Model Comparison Bar Chart
+            // Compile labels and F1 score arrays
+            let labels = [];
+            let f1Scores = [];
+            let accuracy = [];
+            
+            // Extract from TF-IDF
+            if (metrics.tfidf && metrics.tfidf.length > 0) {
+                metrics.tfidf.forEach(row => {
+                    labels.push(`${row.model} (TF-IDF)`);
+                    f1Scores.push(row.f1_weighted);
+                    accuracy.push(row.accuracy);
+                });
+            } else {
+                // Fallbacks if not loaded
+                labels = ["SVM (TF-IDF)", "LogReg (TF-IDF)", "NB (TF-IDF)"];
+                f1Scores = [0.9044, 0.9036, 0.8321];
+                accuracy = [0.9046, 0.9038, 0.8325];
+            }
+            
+            // Extract from SBERT (using highest scale)
+            if (metrics.sbert && metrics.sbert.length > 0) {
+                // filter 20k_2k scale if available
+                const bestScale = metrics.sbert.filter(r => r.Dataset === '20k_2k');
+                const rows = bestScale.length > 0 ? bestScale : metrics.sbert;
+                rows.forEach(row => {
+                    labels.push(`Best SBERT (${row.Dataset})`);
+                    f1Scores.push(row.Best_F1 || row['Best F1']);
+                    accuracy.push(row.Best_Accuracy || row['Best Accuracy']);
+                });
+            } else {
+                labels.push("SVM (SBERT 20k)", "LogReg (SBERT 5k)");
+                f1Scores.push(0.8954, 0.8736);
+                accuracy.push(0.8955, 0.8740);
+            }
+
+            if (charts.modelPerf) charts.modelPerf.destroy();
+            const ctx3 = document.getElementById('chart-model-perf').getContext('2d');
+            charts.modelPerf = new Chart(ctx3, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'F1 Weighted',
+                            data: f1Scores,
+                            backgroundColor: '#8b5cf6',
+                            borderRadius: 6
+                        },
+                        {
+                            label: 'Accuracy',
+                            data: accuracy,
+                            backgroundColor: '#10b981',
+                            borderRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { 
+                            min: 0.70,
+                            max: 1.0,
+                            ticks: { color: '#64748b' }, 
+                            grid: { color: 'rgba(255,255,255,0.05)' } 
+                        },
+                        x: { ticks: { color: '#64748b' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#94a3b8' } }
+                    }
+                }
+            });
+
+            // 4. Populate Discriminative Keywords
+            const container = document.getElementById('keywords-container');
+            container.innerHTML = '';
+            
+            const badgesColor = {
+                'World': 'bg-blue-500/10 text-blue-400 border-blue-500/20',
+                'Sports': 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+                'Business': 'bg-purple-500/10 text-purple-400 border-purple-500/20',
+                'Sci/Tech': 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+            };
+
+            for (const [category, words] of Object.entries(eda.top_keywords)) {
+                let badges = words.map(w => `
+                    <span class="px-2 py-1 text-xs border rounded-lg font-mono ${badgesColor[category]}">${w[0]} <span class="opacity-60 text-[10px]">(${w[1]})</span></span>
+                `).join(' ');
+                
+                container.innerHTML += `
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-bold text-gray-300 font-outfit uppercase tracking-wide">${category} Top Features</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${badges}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Initial setup
+        window.addEventListener('load', () => {
+            // Check status of retraining immediately
+            fetch('/api/train/status')
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === 'running') pollTrainingStatus();
+                });
+        });
+    </script>
+</body>
+</html>

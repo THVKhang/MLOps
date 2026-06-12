@@ -61,7 +61,7 @@ This repository implements Topic 2 (Text Data) and follows the required course w
 ## 5. Project Structure
 
 ```
-MachineLearning_TextModule/
+MLOps/
 |-- README.md
 |-- requirements.txt
 |-- run_experiments.py
@@ -166,8 +166,8 @@ Important requirements from the assignment:
 Suggested Colab bootstrap:
 
 ```python
-!git clone https://github.com/THVKhang/MachineLearning_TextModule.git
-%cd MachineLearning_TextModule
+!git clone https://github.com/THVKhang/MLOps.git
+%cd MLOps
 !python -m pip install -r requirements.txt
 ```
 
@@ -203,8 +203,8 @@ Bonus opportunities:
 
 ## 11. Submission Links
 
-- GitHub repository: https://github.com/THVKhang/MachineLearning_TextModule
-- Colab notebook (submission): https://colab.research.google.com/github/THVKhang/MachineLearning_TextModule/blob/main/notebooks/colab_submission.ipynb
+- GitHub repository: https://github.com/THVKhang/MLOps
+- Colab notebook (submission): https://colab.research.google.com/github/THVKhang/MLOps/blob/main/notebooks/colab_submission.ipynb
 - PDF report: reports/report.pdf
 - Feature files (.npy/.h5) if hosted separately: generated locally via workflow and stored under features/ and reports/.
 

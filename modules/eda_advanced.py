@@ -225,9 +225,11 @@ def run_eda_advanced(
 ) -> dict[str, Any]:
     """Run full advanced EDA: noise detection + error analysis.
 
-    Saves outputs to results/eda/. Returns paths dict for Reporter.
+    Saves outputs to reports/eda/. Returns paths dict for Reporter.
     """
-    eda_dir = project_root / "results" / "eda"
+    from modules.config import Config
+    cfg = Config()
+    eda_dir = cfg.result_dir / "eda"
     eda_dir.mkdir(parents=True, exist_ok=True)
 
     # Noise/outlier detection

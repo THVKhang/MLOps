@@ -14,18 +14,18 @@
   "primary_metric": "f1_weighted",
   "best_model": "naive_bayes",
   "best_primary_metric": 0.832099,
-  "table_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\tables\\tfidf_model_comparison.csv",
+  "table_path": "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\tables\\tfidf_model_comparison.csv",
   "artifact_paths": [
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_logistic_regression.png",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\cm_logistic_regression.png",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_svm.png",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\cm_svm.png",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\figures\\cm_naive_bayes.png",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\cm_naive_bayes.png"
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_logistic_regression.png",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\cm_logistic_regression.png",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_svm.png",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\cm_svm.png",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\figures\\cm_naive_bayes.png",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\cm_naive_bayes.png"
   ],
   "eda_error_paths": [
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\eda\\error_analysis_logistic_regression.json",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\eda\\error_analysis_svm.json",
-    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\results\\eda\\error_analysis_naive_bayes.json"
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_logistic_regression.json",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_svm.json",
+    "C:\\Users\\Admin\\Documents\\GitHub\\MachineLearning_TextModule\\reports\\eda\\error_analysis_naive_bayes.json"
   ]
 }

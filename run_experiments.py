@@ -139,13 +139,16 @@ def run_tfidf_benchmark(
     print(f"\nSelected TF-IDF config: {best_cfg['name']} (F1-weighted={best_f1:.4f})")
 
     print("\n=== STEP 4: BUILD FINAL TF-IDF FEATURES AND SAVE ===")
-    x_train, x_test, _ = build_tfidf_features(
+    x_train, x_test, vectorizer = build_tfidf_features(
         train_clean,
         test_clean,
         max_features=int(best_cfg["max_features"]),
         ngram_range=tuple(best_cfg["ngram_range"]),
         min_df=int(best_cfg["min_df"]),
     )
+    import joblib
+    base_cfg.model_dir.mkdir(parents=True, exist_ok=True)
+    joblib.dump(vectorizer, base_cfg.model_dir / "tfidf_vectorizer.pkl")
 
     # --- Scale-aware subfolder (avoids demo/full overwrite) ---
     if mode == "demo":
@@ -221,6 +224,7 @@ def run_tfidf_benchmark(
             X_test=x_test,
             y_test=y_test,
         )
+        joblib.dump(model, base_cfg.model_dir / f"tfidf_{model_type}.pkl")
         train_time = time.time() - train_start
         y_pred = model.predict(x_test)
         metrics = print_result(result)

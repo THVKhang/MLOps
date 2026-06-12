@@ -80,26 +80,36 @@ def train_eval_with_tuning(
     """
     Hàm thực hiện Tuning nhẹ, dự đoán và xuất Confusion Matrix.
     """
-    print(f"\n--- Đang Tuning mô hình: {model_type.upper()} ---")
+    print(f"\n--- Tuning model: {model_type.upper()} ---")
 
-    # 1. Cấu hình các tham số cần thử (Tuning nhẹ)
-    if model_type == "logistic_regression" or model_type == "svm":
+    # 1. Configure parameter grid (expanded search space)
+    if model_type == "logistic_regression":
         model = get_model(model_type)
-        param_grid = {'C':[0.1, 1.0, 10.0]} # Thử 3 giá trị C
+        param_grid = {
+            'C': [0.01, 0.1, 0.5, 1.0, 5.0, 10.0],
+            'class_weight': [None, 'balanced'],
+            'solver': ['lbfgs', 'saga'],
+        }
+    elif model_type == "svm":
+        model = get_model(model_type)
+        param_grid = {
+            'C': [0.01, 0.1, 0.5, 1.0, 5.0, 10.0],
+            'class_weight': [None, 'balanced'],
+        }
     elif model_type == "naive_bayes":
         model = get_model(model_type)
-        param_grid = {'alpha':[0.1, 0.5, 1.0]} # Thử 3 giá trị alpha
+        param_grid = {'alpha': [0.01, 0.05, 0.1, 0.5, 1.0, 2.0]}
 
-    # 2. Tìm kiếm tham số tốt nhất bằng GridSearchCV (ưu tiên F1-weighted)
-    grid_search = GridSearchCV(model, param_grid, cv=3, scoring='f1_weighted')
+    # 2. GridSearchCV with 5-fold cross-validation (scoring: F1-weighted)
+    grid_search = GridSearchCV(model, param_grid, cv=5, scoring='f1_weighted', n_jobs=-1)
     grid_search.fit(X_train, y_train)
     best_model = grid_search.best_estimator_
-    print(f"Tham số tốt nhất tìm được: {grid_search.best_params_}")
+    print(f"Best parameters found: {grid_search.best_params_}")
 
     os.makedirs(model_save, exist_ok=True)
     model_save_path = os.path.join(model_save, f"{model_type}_best.pkl")
     joblib.dump(best_model, model_save_path)
-    print(f"Đã lưu mô hình tại: {model_save_path}")
+    print(f"Saved model to: {model_save_path}")
 
     # 3. Dự đoán trên tập Test
     y_pred = best_model.predict(X_test)

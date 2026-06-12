@@ -163,7 +163,7 @@ def run_embedding_benchmark(
     model_configs: dict[str, dict[str, Any]] = {
         "logistic_regression": {"C": 1.0, "max_iter": 300},
         "svm": {"C": 1.0, "max_iter": 300},
-        "naive_bayes": {"alpha": 1.0},
+        "naive_bayes": {},
     }
     if model_list is not None:
         allowed = set(model_list)
@@ -185,18 +185,18 @@ def run_embedding_benchmark(
             x_train_fit = x_train
             x_test_fit = x_test
 
-            # MultinomialNB requires non-negative features.
-            if model_type == "naive_bayes":
-                min_value = float(min(x_train.min(), x_test.min()))
-                if min_value < 0:
-                    offset = -min_value
-                    x_train_fit = x_train + offset
-                    x_test_fit = x_test + offset
-
             start = time.time()
-            model = get_model(model_type, **model_kwargs)
+            if model_type == "naive_bayes":
+                from sklearn.naive_bayes import GaussianNB
+                model = GaussianNB()
+            else:
+                model = get_model(model_type, **model_kwargs)
             model.fit(x_train_fit, y_train)
             train_time = time.time() - start
+
+            import joblib
+            cfg.model_dir.mkdir(parents=True, exist_ok=True)
+            joblib.dump(model, cfg.model_dir / f"sbert_{bench_name}_{model_type}.pkl")
 
             y_pred = model.predict(x_test_fit)
             metrics = {

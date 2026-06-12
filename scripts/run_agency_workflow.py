@@ -13,6 +13,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from modules.agency_critic import run_critic
+from modules.config import Config
 from modules.agency_planner import AgencyPlanner
 from modules.agency_reporter import run_reporter
 from modules.agency_runners import run_embedding_from_plan, run_tfidf_from_plan
@@ -98,7 +99,7 @@ def main() -> None:
         print("\n[Runner] Embedding")
         embedding_run = run_embedding_from_plan(plan_dict)
 
-    tables_dir = PROJECT_ROOT / "results" / "tables"
+    tables_dir = Config().table_dir
     tables_dir.mkdir(parents=True, exist_ok=True)
 
     # Best-vs-best table for final recommendation.
@@ -174,7 +175,7 @@ def main() -> None:
         "archived_legacy_paths": archived_paths,
     }
 
-    logs_dir = PROJECT_ROOT / "results" / "logs"
+    logs_dir = Config().log_dir
     logs_dir.mkdir(parents=True, exist_ok=True)
     workflow_log_path = logs_dir / "agency_workflow_last.json"
     workflow_log_path.write_text(json.dumps(workflow_log, indent=2), encoding="utf-8")

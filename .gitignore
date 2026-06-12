@@ -215,3 +215,5 @@ __pycache__/
 *.joblib
 data/
 features/
+logs/
+*.zip
